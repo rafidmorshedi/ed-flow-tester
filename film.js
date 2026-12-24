@@ -160,14 +160,14 @@ window.Film = function (o) {
     } catch (e) { console.error(e); put('note', 'The simulation could not run. Reload the page and try again.'); } $('film').removeAttribute('aria-busy');
   }
   function change(c, words) { c.t = Math.min(TO - 60, Math.round(t * 100) / 100); changes = changes.filter(x => x); const z = changes[changes.length - 1], k = c.add && Object.keys(c.add)[0]; if (k && z && z.add && k in z.add && Math.abs(z.t - c.t) < 30) { z.add[k] += c.add[k]; if (!z.add[k]) changes.pop(); } else changes.push(c); changes.sort((a, b) => a.t - b.t); put('note', words + ' from ' + day(t) + ' ' + clock(t) + '. Press play to see what follows.'); const w = words, q = load(), id = job; q.then(() => id === job && put('note', w + ' from ' + day(c.t) + ' ' + clock(c.t) + '.' + (playing ? '' : ' Press play to see what follows.'))); }
-  const go = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
-  function tick(w) {
-    raf = 0; const dt = Math.min(.1, (w - last) / 1000); last = w; let more = false;
+  const go = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };   // starts the loop; tick keeps it going
+  function tick() {
+    const w = performance.now(), dt = Math.max(0, Math.min(.25, (w - last) / 1000)); last = w; raf = 0; let more = false;
     if (playing && shown) { t += speed * dt; if (t >= TO - 1) { t = TO - 1; play(false); } more = true; }
     if (goal !== null) { const d = goal - t; if (Math.abs(d) < .5 || calm) { t = goal; goal = null; } else { t += d * Math.min(1, dt * 7); more = true; } }
     if (mix !== view) { mix = calm ? view : view > mix ? Math.min(1, mix + dt * 1.7) : Math.max(0, mix - dt * 1.7); more = true; }
     const want = playing ? speed * MOVE : 3; if (Math.abs(want - walk) > .05) { walk = calm ? want : walk + (want - walk) * Math.min(1, dt * 7); more = true; }
-    paint(); if (more) go();
+    paint(); if (more && !raf) raf = requestAnimationFrame(tick);
   }
   function play(v) { playing = v; if (v) { goal = null; if (t >= TO - 2) t = FROM; } put('play', v ? 'Pause' : 'Play'); said = v ? said : ''; go(); }
   function move(m) { play(false); goal = Math.max(FROM, Math.min(TO - 1, m)); if (Math.abs(goal - t) > 180) t = goal - 180 * Math.sign(goal - t); go(); }
