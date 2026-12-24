@@ -9,10 +9,10 @@
 (function (root) {
   'use strict';
   const DAY = 1440;
-  // Share of a day's arrivals by hour. 70% come between 8 am and 8 pm (AIHW 2024-25); the finer shape is assumed.
+  // Share of a day's arrivals by hour. 70% come between 8 am and 8 pm (AIHW 2017-18); the finer shape is assumed.
   const HOURLY = [2.6, 2.1, 1.8, 1.6, 1.5, 1.7, 2.2, 3.3, 5.0, 6.3, 6.8, 6.8, 6.4, 6.1, 5.9, 5.8, 5.7, 5.6, 5.3, 5.0, 4.4, 3.8, 3.3, 2.7];
   const TARGET = [2, 10, 30, 60, 120];                          // minutes to first doctor by triage category
-  const MIX = [0.0096, 0.1769, 0.4167, 0.3355, 0.0613];         // national triage mix (AIHW 2024-25)
+  const MIX = [0.0096, 0.1769, 0.4167, 0.3355, 0.0613];         // national triage mix; source table to be confirmed
   const STAGES = ['space', 'doctor', 'care', 'bloods', 'imaging', 'treat', 'specialist', 'social', 'bed', 'transfer'];
   const SPACE = 0, DOCTOR = 1, CARE = 2, BLOODS = 3, IMAGING = 4, TREAT = 5, SPECIALIST = 6, SOCIAL = 7, BED = 8, TRANSFER = 9;  // positions in STAGES
   const WARDS = ['gen', 'spec', 'surg', 'mh', 'child', 'icu', 'ssu'];
